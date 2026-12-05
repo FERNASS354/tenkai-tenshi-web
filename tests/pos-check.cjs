@@ -4,6 +4,7 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || path.join(require('node:os').homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
 const root = path.resolve(__dirname, '..');
+const posRelease = JSON.parse(fs.readFileSync(path.join(root, 'downloads/tenkai_pos_latest.json'), 'utf8'));
 const output = process.env.POS_CHECK_OUTPUT || path.resolve(root, '../audit-artifacts/web-pos-20260914');
 
 (async () => {
@@ -17,6 +18,7 @@ const output = process.env.POS_CHECK_OUTPUT || path.resolve(root, '../audit-arti
     await page.locator('img[loading]').evaluateAll(images => images.forEach(image => image.loading = 'eager'));
     await page.waitForFunction(() => [...document.images].filter(i => i.getAttribute('src')).every(i => i.complete && i.naturalWidth > 0));
     const refs = await page.locator('[href], [src]').evaluateAll(elements => elements.flatMap(e => [e.getAttribute('href'), e.getAttribute('src')]).filter(Boolean));
+    assert(refs.includes(posRelease.download_url), 'Missing current POS installer link');
     const ids = await page.locator('[id]').evaluateAll(elements => elements.map(e => e.id));
     assert.equal(ids.length, new Set(ids).size, 'Duplicate IDs');
     assert.equal(await page.locator('h1').count(), 1);
@@ -28,7 +30,8 @@ const output = process.env.POS_CHECK_OUTPUT || path.resolve(root, '../audit-arti
     }
     const desktopText = await page.locator('main').innerText();
     assert(!/\+98|\+157|Cero fatiga|en 3 segundos|no se traba|sin corromperse/.test(desktopText));
-    for (const word of ['costo ponderado', 'sin movimiento', 'respaldos', 'piloto', '1.1.1+170', 'cobro en dólares', 'Eleventa']) assert(desktopText.toLowerCase().includes(word.toLowerCase()), `Missing copy: ${word}`);
+    assert(desktopText.includes(posRelease.latest_version), 'Missing visible public POS version');
+    for (const word of ['costo ponderado', 'sin movimiento', 'respaldos', 'piloto', 'cobro en dólares', 'Eleventa']) assert(desktopText.toLowerCase().includes(word.toLowerCase()), `Missing copy: ${word}`);
     for (const width of [360, 390, 768, 900, 1024, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
       await page.evaluate(() => scrollTo(0, 0));
