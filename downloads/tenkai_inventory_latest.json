@@ -1,12 +1,12 @@
 {
     "app": "Tenkai Inventory",
-    "latest_version": "1.1.1+17",
-    "version_code": 17,
+    "latest_version": "1.1.2+18",
+    "version_code": 18,
     "release_date": "2026-12-07",
-    "download_url": "https://github.com/FERNASS354/tenkai-tenshi-web/releases/download/inventory-v1.1.1-17/TenkaiInventory-1.1.1%2B17.apk",
-    "size_bytes": 74153109,
+    "download_url": "https://github.com/FERNASS354/tenkai-tenshi-web/releases/download/inventory-v1.1.2-18/TenkaiInventory-1.1.2%2B18.apk",
+    "size_bytes": 74218642,
     "size_mb": 74.2,
-    "sha256": "d6cc904cc15c3b738f19c27e2cce70a42050ef2878ebe2f7047d3192d8331ca3",
+    "sha256": "18c1d2531ba4cfe98bec07f7dcaf2b07246061922400c2f65d7913be7534faa3",
     "minimum_android": "7.0",
     "pos_version": "1.2.0+182"
 }
