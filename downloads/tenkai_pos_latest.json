@@ -1,12 +1,12 @@
 {
     "app": "Tenkai POS",
-    "latest_version": "1.2.0+182",
-    "version_code": 182,
-    "release_date": "2026-12-05",
-    "download_url": "https://github.com/FERNASS354/tenkai-tenshi-web/releases/download/v1.2.0-182/TenkaiPOS-Setup-V1.2.0%2B182.exe",
-    "size_bytes": 39628454,
-    "size_mb": 39.6,
-    "sha256": "d00fcddbe350d93593bb77b7dddddbc666aaebaee219d405011200184667c8ed",
-    "changelog_es": "Versión 1.2.0+182. Instalador completo de Tenkai POS para Windows de 64 bits.",
-    "changelog_en": "Version 1.2.0+182. Full Tenkai POS installer for 64-bit Windows."
+    "latest_version": "1.2.0+185",
+    "version_code": 185,
+    "release_date": "2026-12-19",
+    "download_url": "https://github.com/FERNASS354/tenkai-tenshi-web/releases/download/v1.2.0-185/TenkaiPOS-Setup-V1.2.0%2B185.exe",
+    "size_bytes": 39683891,
+    "size_mb": 39.7,
+    "sha256": "c5b1eb4f6e261b54c8df0d6d454d87d18b69b553138002da4849ccfb3398fdf5",
+    "changelog_es": "Versión 1.2.0+185. Instalador completo de Tenkai POS para Windows de 64 bits.",
+    "changelog_en": "Version 1.2.0+185. Full Tenkai POS installer for 64-bit Windows."
 }
