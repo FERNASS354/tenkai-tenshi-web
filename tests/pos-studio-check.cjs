@@ -20,7 +20,11 @@ async function exercise(page,width) {
   const fits=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow at '+width);
   await fits();
   assert.equal(await sim.locator('iframe').count(),0,'Load the app only on request');
-  assert.equal(await sim.locator('option').count(),10);
+  assert.equal(await sim.locator('option').count(),16);
+  for (const [label, detail] of [['Venta a crédito','José Vargas'],['Abono a deuda','$300 restantes'],['Clientes y membresías','Ana López'],['Pago mixto','tarjeta'],['Ficha completa y lector','Módulos activos'],['Valor del inventario','Kardex']]) {
+    await sim.locator('select').selectOption({label});
+    assert.ok((await sim.locator('.practice-tip').innerText()).includes(detail));
+  }
   await sim.locator('select').selectOption({index:1});
   assert.match(await sim.locator('.practice-tip').innerText(),/Kardex/);
   await sim.locator('select').selectOption({index:0});
@@ -36,6 +40,10 @@ async function exercise(page,width) {
     await page.waitForTimeout(1300);
   };
   await ready();
+  await sim.locator('select').selectOption({label:'Abono a deuda'});
+  await sim.locator('#practice-debt',{hasText:'$1,000.00'}).waitFor();
+  await fits();
+  await sim.locator('select').selectOption({index:0});
   await fits();
   if(width>=1200){
     const frame=sim.locator('iframe');
@@ -60,7 +68,7 @@ async function exercise(page,width) {
     assert.equal(await page.locator('#practice-total').innerText(),'9 productos · 0 ventas');
   }
   await page.locator('a[href="#practica-codigos"]').first().click();
-  await page.locator('.practice-codes').waitFor();
+  await page.locator('.practice-codes:not(#debt-example)').waitFor();
   assert.equal(await sim.locator('select option:checked').innerText(),'Asociación de códigos');
   const codes=await sim.locator('button[data-code]').allTextContents();
   assert.deepEqual(codes,['2000000000015','2000000000022','2000000000039']);

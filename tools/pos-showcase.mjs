@@ -37,7 +37,7 @@ const preview=`<a class="register-shot" href="#practica" aria-label="Practicar u
 
 const tasks=[
  ['Cobrar','Elige Ahora no. Teclea 7504 y pulsa Enter. Repite el código y Enter. Pulsa Cobrar, escribe 50 en Efectivo recibido y pulsa Cerrar e imprimir. Verás $20 de cambio.'],
- ['Producto y Kardex','En Gestión abre Crear, pulsa Captura rápida y registra Miel con código 7510, costo $47 y precio $67. Guarda. En Inventario busca 7510 y agrega 10. Vende una en Ventas, cobra y abre Gestión → Kardex. Busca 7510 para ver las 9 restantes.'],
+ ['Producto y Kardex','En Gestión abre Crear, usa Captura rápida y registra Miel con código 7510, costo $47 y precio $67. Guarda. En Inventario busca 7510 y agrega 10. Vende una en Ventas, cobra y abre Gestión → Kardex. Busca 7510 para ver las 9 restantes.'],
  ['Asociación de códigos','Elige Ahora no. En Ventas, teclea 1 y pulsa Enter. Repite con los tres códigos de ejemplo. Cobra las cuatro botellas y busca Coca para comprobar el saldo.','codigos'],
  ['Buscador inteligente','Elige Ahora no. Escribe Coca en Ventas y espera las sugerencias. Revisa el precio, el código interno y las existencias. También puedes buscar por un código asociado. Pulsa una coincidencia para agregarla.','buscar'],
  ['Familias','En Gestión → Familia abre Frutas y verduras. Revisa la lechuga, la manzana y la papa. Pulsa Asignar para incorporar otro artículo o vuelve y pulsa Nueva familia.'],
@@ -45,7 +45,13 @@ const tasks=[
  ['Báscula y bolsitas','Captura 7505 para vender una bolsita de tortillas de $10. En Dispositivos abre Báscula digital, elige Probar lectura y Usar báscula. Vuelve a Ventas y escribe 7506 para pesar bistec. La lectura de prueba es de 388 g.'],
  ['Tickets y corte','En Ventas entra a Tickets (F3). Elige el folio, revisa el pago e imprime una copia en pantalla. Compara el ingreso con el fondo de $300 en Corte.'],
  ['Mermas y cambios','En Gestión → MED pulsa Nuevo registro. Elige devolución al proveedor o merma. Busca Leche y captura el motivo. En la merma puedes usar la foto de ejemplo y revisar la autorización pendiente.'],
- ['Apariencia y equipos','En la rueda de ajustes abre Mi apariencia o Impresora. Cambia el acento o prueba un ticket de 58 u 80 mm. En Dispositivos autoriza Inventory de ejemplo o cambia el tema del Checker.']
+ ['Apariencia y equipos','En la rueda de ajustes abre Mi apariencia o Impresora. Cambia el acento o prueba un ticket de 58 u 80 mm. En Dispositivos autoriza Inventory de ejemplo o cambia el tema del Checker.'],
+ ['Venta a crédito','En Ventas teclea 1 y pulsa Enter para agregar una Coca de $40. En Cobrar elige Crédito y selecciona a José Vargas. Confirma la venta. En Clientes → Cobranza verás su saldo inicial de $1,000 más los $40 de la compra.','credito'],
+ ['Abono a deuda','En la tienda recién iniciada, pulsa Abono a deuda en Ventas, elige a José Vargas y escribe 700. Revisa y confirma. El ticket debe mostrar $1,000 de saldo anterior y $300 restantes. Puedes volver a imprimirlo desde el historial.','abono'],
+ ['Clientes y membresías','En Clientes abre la ficha de Ana López para revisar su descuento y su límite. Compara su ficha con la de Mar Torres. Para dar crédito a un cliente, activa Permitir ventas a crédito y define el límite.'],
+ ['Pago mixto','En Ventas escribe 7501 y pulsa Enter. Son $78 por el café. En Cobrar elige Mixto. Escribe 40 en tarjeta, Enter, 20 en efectivo, Enter y 1 en dólares. Revisa el total con el dólar de práctica a $18.'],
+ ['Ficha completa y lector','En Ajustes → Datos del negocio → Módulos activos enciende Ficha completa y guarda. Vuelve a Gestión → Crear para ver más campos. En el mismo grupo de ajustes puedes probar el lector con 02000000000015 y 2000000000015.'],
+ ['Valor del inventario','Abre Gestión → Kardex → Valor del inventario. Revisa la inversión a costo y el valor a precio de venta. Busca Coca para ver una sola existencia aunque tenga varios códigos.']
 ];
 const tours=[
  ['caja','Vender','Un ticket para piezas, peso y bolsitas','Prueba los códigos 7503 para papa, 7505 para tortillas y 7506 para bistec. El ticket muestra la presentación y el precio de cada renglón.'],
@@ -113,14 +119,18 @@ const codeStory=`<section id="codigos" class="shop-section section-shell code-st
 </section>`;
 
 const demo=`<section class="shop-section section-shell js-practice" id="practica">
-  <div class="shop-intro"><div><p class="eyebrow">Demo interactiva · 1.2.0+186</p><h2>Prueba Tenkai POS</h2></div>
-    <p>Practica con datos ficticios. Prueba <a href="#practica-codigos">1 + Enter para vender una Coca</a> o <a href="#practica-buscar">busca por nombre</a>. Al recargar, la tienda vuelve al inicio.</p></div>
+  <div class="shop-intro"><div><p class="eyebrow">Demo interactiva · Avance de la próxima versión</p><h2>Prueba Tenkai POS</h2></div>
+    <p>Practica <a href="#practica-credito">ventas a crédito</a> y <a href="#practica-abono">abonos</a> con clientes ficticios. Prueba <a href="#practica-codigos">1 + Enter para vender una Coca</a> o <a href="#practica-buscar">busca por nombre</a>. Reiniciar borra la práctica. La descarga actual puede tener menos opciones.</p></div>
   <div id="practice" aria-label="Práctica de Tenkai POS" role="region">
-   <span id="practica-buscar"></span><div class="practice-head" id="practica-codigos"><label>Quiero practicar <select aria-label="Tarea de práctica">${tasks.map(([name,detail,id])=>`<option data-task="${id||''}" data-tip="${detail}">${name}</option>`).join('')}</select></label>
+   <span id="practica-buscar"></span><span id="practica-credito"></span><span id="practica-abono"></span><div class="practice-head" id="practica-codigos"><label>Quiero practicar <select aria-label="Tarea de práctica">${tasks.map(([name,detail,id])=>`<option data-task="${id||''}" data-tip="${detail}">${name}</option>`).join('')}</select></label>
     <span id="practice-total" aria-live="polite">9 productos · 0 ventas</span>
     <button type="button" id="reset-pos" disabled>Reiniciar</button><button type="button" id="expand-pos">Ampliar</button></div>
    <p class="practice-tip" aria-live="polite">${tasks[0][1]}</p>
-   <div class="practice-codes" hidden>
+    <div id="debt-example" class="practice-codes" hidden>
+      <strong>José Vargas</strong><span>Saldo inicial de $1,000</span>
+      <strong id="practice-debt" aria-live="polite">Inicia la práctica para ver el saldo</strong>
+    </div>
+    <div class="practice-codes" hidden>
      <strong>Coca-Cola 2.5 L</strong><span>Código corto <kbd>1</kbd></span>
      <div class="copy-row" aria-label="Códigos de barras de ejemplo">${codes.map(code=>`<button type="button" data-code="${code}" title="Copiar código" aria-label="Copiar ${code}">${code}<svg aria-hidden="true" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M13 4V2H2v11h2"/></svg></button>`).join('')}</div>
      <output id="cola-stock" aria-live="polite">24 en existencia</output>

@@ -42,7 +42,7 @@ export const posGuide = [
   ['Productos vigilados','Solicita el conteo de artículos importantes al cambiar de turno.','Cuenta los productos que el dueño eligió para revisar en el relevo.','vigilados'],
  ]],
  ['clientes','Dar seguimiento a clientes','Acuerdos y compras que continúan después del mostrador.',[
-  ['Clientes, crédito y abonos','Relaciona compras con un cliente. Cuando está habilitado, registra crédito, límites y abonos.','Consulta cuánto debe una persona y registra su pago.','clientes'],
+  ['Clientes, crédito y abonos','Relaciona compras con un cliente. Cuando está habilitado, registra crédito, límites y abonos.','Practica en la demo cómo fijar un límite, cobrar a crédito y dar un comprobante por un abono al saldo total.','clientes'],
   ['Pedidos y cotizaciones','Prepara una propuesta y conserva sus artículos para convertirla en venta cuando se confirme.','Cotiza una compra completa antes de que el cliente decida.','cotizaciones'],
   ['Apartados','Registra el anticipo, los abonos y el saldo. Conserva el seguimiento de la mercancía reservada.','Un cliente aparta un artículo y termina de pagarlo después.','apartados'],
   ['Membresías','Configura planes y revisa su vigencia en la instalación que tenga este módulo.','Consulta cuándo termina o se renueva el plan de un cliente.','membresias'],

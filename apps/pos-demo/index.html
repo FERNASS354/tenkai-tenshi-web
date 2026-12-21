@@ -5,10 +5,10 @@
 <body><div id="load"><strong>Tenkai <span>POS</span></strong>Preparando tu caja de práctica…<progress></progress><small>La primera carga puede tardar unos segundos.</small></div>
 <script>
 if(parent===window && innerWidth<1000)document.querySelector('meta[name=viewport]').content='width=1160';
-window.practiceTotals=(products,sales,colaStock)=>{if(parent!==window)parent.postMessage({type:'pos-practice',products,sales,colaStock},location.origin)};
+window.practiceTotals=(products,sales,colaStock,debt)=>{if(parent!==window)parent.postMessage({type:'pos-practice',products,sales,colaStock,debt},location.origin)};
 addEventListener('flutter-first-frame',()=>document.querySelector('#load')?.remove());
 addEventListener('keydown',event=>{
   if(/^F([1-9]|1[012])$/.test(event.key)||((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='p'))event.preventDefault();
 },true);
 </script>
-<script src="flutter_bootstrap.js?v=5af0bb4cc4af" async></script></body></html>
+<script src="flutter_bootstrap.js?v=55f58ee0d2e3" async></script></body></html>

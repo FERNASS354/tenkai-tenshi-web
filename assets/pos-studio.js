@@ -31,13 +31,16 @@
   const expand = document.getElementById('expand-pos');
   const selector = root.querySelector('select');
   const counter = document.getElementById('practice-total');
-  const example = root.querySelector('.practice-codes');
+  const example = root.querySelector('.practice-codes:not(#debt-example)');
+  const balance = document.getElementById('practice-debt');
+  const money = new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'});
   const stock = document.getElementById('cola-stock');
   const feedback = example.querySelector('.copy-status');
   const copyPrompt = feedback.textContent;
   let frame;
   function showTask() {
     root.querySelector('.practice-tip').textContent=selector.selectedOptions[0].dataset.tip;
+    balance.parentElement.hidden=!['credito','abono'].includes(selector.selectedOptions[0].dataset.task);
     example.hidden=!['codigos','buscar'].includes(selector.selectedOptions[0].dataset.task);
     feedback.textContent=copyPrompt;
   }
@@ -51,7 +54,7 @@
   fromLink();
   selector.addEventListener('change',()=>{
     showTask();
-    if(['#practica-codigos','#practica-buscar'].includes(location.hash)){
+    if(['#practica-codigos','#practica-buscar','#practica-credito','#practica-abono'].includes(location.hash)){
       const id=selector.selectedOptions[0].dataset.task;
       history.replaceState(null,'',id?'#practica-'+id:'#practica');
     }
@@ -75,10 +78,11 @@
     cover.hidden = true;
     frame?.remove();
     counter.textContent = 'Preparando caja…';
+    balance.textContent='Consultando saldo…';
     stock.textContent='Cargando…';
     feedback.textContent=copyPrompt;
     frame = document.createElement('iframe');
-    frame.src='apps/pos-demo/?v=186-codigos';
+    frame.src='apps/pos-demo/?v=fichas-credito-2';
     frame.title='Tenkai POS · Tienda de práctica';
     frame.allow='camera \'none\'; microphone \'none\'; usb \'none\'; payment \'none\'; geolocation \'none\'';
     frame.setAttribute('sandbox','allow-scripts allow-same-origin');
@@ -101,7 +105,8 @@
   new ResizeObserver(fitScreen).observe(screen);
   window.addEventListener('message',e=>{
     if (!frame || e.origin!==location.origin || e.source!==frame.contentWindow || e.data?.type!=='pos-practice')return;
-    const {products:p,sales:s,colaStock}=e.data;
+    const {products:p,sales:s,colaStock,debt}=e.data;
+    if(Number.isSafeInteger(debt) && debt>=0) balance.textContent='Saldo actual de '+money.format(debt/100);
     stock.textContent=Number.isFinite(colaStock)?colaStock+' en existencia':'Consulta el inventario';
     if(Number.isSafeInteger(p)&&Number.isSafeInteger(s))counter.textContent=p+' producto'+(p===1?'':'s')+' · '+s+' venta'+(s===1?'':'s');
   });
