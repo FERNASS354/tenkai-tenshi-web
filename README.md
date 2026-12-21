@@ -4,7 +4,7 @@ Sitio público estático publicado con GitHub Pages en `https://tenkaitenshi.xyz
 
 El inicio presenta el desarrollo, las aplicaciones y la visión de Tenkai Tenshi, con las nueve entradas de navegación del sitio original. Tenkai POS reúne su información en un apartado propio. Su menú tiene tres entradas: Tenkai POS, Conexiones y Manuales; la descarga de Windows está disponible desde el inicio de POS.
 
-Los seis manuales cubren Tenkai POS, Inventory, MultiPos, Resguard, Boss y Sync. Sus 90 temas conservan los 82 anteriores y amplían MED, devoluciones, conteos y diferencias, inventarios por familia y costos promedio. La documentación distingue funciones compatibles del instalador público y conserva el estado piloto de Boss y Sync. Las capturas usan pantallas reales con datos de demostración.
+Los seis manuales cubren Tenkai POS, Inventory, MultiPos, Resguard, Boss y Sync. Hay 97 temas en total. El de POS reúne 45 temas e incluye un buscador por contenido y un índice para imprimir. La documentación distingue funciones compatibles del instalador público y conserva el estado piloto de Boss y Sync. Las capturas usan pantallas reales con datos de demostración.
 
 ## Editar y generar
 
@@ -24,6 +24,16 @@ Vista local: `http://127.0.0.1:4173`. Las páginas existentes conservan su conte
 
 ## Verificación
 
+### POS y Calculator web
+
+La página de POS se genera con `tools/pos-showcase.mjs` y `tools/build-site.mjs`. La práctica usa `assets/pos-studio.js` y `assets/pos-studio.css`. Los datos de ejemplo se pierden al recargar. Para actualizar la descarga de Windows, confirma primero el instalador publicado y su SHA-256. Actualiza `downloads/tenkai_pos_latest.json` y vuelve a generar el sitio. Hasta entonces, la báscula y las demás novedades de la +186 se indican por separado.
+
+Los cuatro MP4 de `assets/pos-media/` se pueden volver a grabar con `node tools/record-pos.cjs` con el servidor local en marcha, Chrome, Playwright y FFmpeg en PATH o en `FFMPEG_PATH`. El proceso graba la simulación con datos ficticios y sobrescribe los clips y las portadas. El primer recorrido también usa la imagen de bienvenida de la aplicación.
+
+Al sustituir la exportación de `apps/calculator3d-web/`, conserva `<base href="./">` y `start_url` y `scope` relativos. Evita fijar un nombre de repositorio en las rutas. Usa la carpeta CanvasKit de la misma compilación, su URL relativa a `document.baseURI` y el registro de Roboto local en `assets/FontManifest.json` con la fuente y su licencia. Sirve los archivos por HTTP con el tipo `application/wasm`. Comprueba el arranque desde «Probar aplicación» y realiza una cotización antes de publicar.
+
+La regresión `node tests/pos-studio-check.cjs` prueba el turno, altas, errores, inventario, cobros, reinicio, búsqueda, videos y carga de Calculator. En el servidor local también simula una ruta bajo el nombre del repositorio.
+
 ### Tenkai Checker
 
 `tenkai-checker.html` presenta el exterior 3D de la versión 2.0 y distingue la fotografía y el video reales del prototipo 1.0. El contenido se genera desde `tools/checker-page.mjs`; `assets/checker-viewer.js` usa WebGL nativo y carga solo las doce piezas exteriores de `assets/checker/checker-v2-exterior.json`. No incluye electrónica, bandeja interior, despiece ni controles de transparencia. Se enlaza desde la sección `#checador` de Tenkai POS y tiene su propia pestaña global y navegación independiente. Las tres entradas del submenú de POS se conservan; la ruta provisional `tenkai-shaker.html` redirige a Checker.
@@ -37,6 +47,7 @@ Las versiones comerciales indicadas por el propietario son $5,800 MXN sin bater�
 Prueba enfocada: `node tests/checker-check.cjs`. Comprueba seis anchos de 320 a 1440 px, las cuatro vistas, zoom, giro por arrastre y teclado, visor fotográfico, reproducción real del video, alternativa sin JavaScript/WebGL y ausencia de piezas interiores. No valida de nuevo el hardware ni las integraciones de punto de venta. El servidor de desarrollo sirve MP4 con su tipo correcto.
 
 ```powershell
+node tests/pos-studio-check.cjs
 node tests/premium-check.cjs
 node tests/navigation-check.cjs
 node tests/icons-privacy-check.cjs
