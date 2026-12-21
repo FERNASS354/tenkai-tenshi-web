@@ -66,7 +66,10 @@ const output = process.env.POS_CHECK_OUTPUT || path.resolve(root, '../audit-arti
     const fallback = await noJS.newPage();
     await fallback.goto(pathToFileURL(path.join(root, 'tenkai-pos-landing.html')).href);
     await fallback.locator('[data-preview]').first().click();
-    assert(fallback.url().endsWith('pos-catalogo.png'), 'Image fallback without JS');
+    assert(fallback.url().endsWith('pos-live/caja.png'), 'Live register image fallback without JS');
+    await fallback.goBack();
+    await fallback.locator('a[data-preview][href$="pos-catalogo.png"]').first().click();
+    assert(fallback.url().endsWith('pos-catalogo.png'), 'Catalog fallback without JS');
     await noJS.close();
     assert.deepEqual(errors, []);
     fs.writeFileSync(path.join(output, 'checks.json'), JSON.stringify({ status: 'PASS', widths: [360,390,768,900,1024,1440], localReferences: refs.filter(r => !r.startsWith('http')).length, checks: ['local links and images','single h1 and unique IDs','restored copy and current version','no horizontal overflow','mobile navigation and Escape','dialog Enter/Escape/close/focus return','native FAQ','image fallback without JavaScript','no page errors'] }, null, 2));
