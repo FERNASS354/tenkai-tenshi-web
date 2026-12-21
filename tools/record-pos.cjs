@@ -8,6 +8,20 @@ const out=path.join(__dirname,'../assets/pos-media');
 
 const captures=path.resolve(process.argv[2]);
 const clips={
+ codigos:['Asociar códigos',[
+ ['modcola','En Gestión, abre Modificar (F6). Busca la ficha con 1 y Enter.',401,83],
+ ['gest1','Confirma la presentación y revisa los códigos existentes.',226,309],
+ ['elegir','Elige UPC anterior para conservar el código principal.',895,282],
+ ['add77','Escribe un número libre, como 77, y pulsa +.',1236,229],
+ ['done77','El 77 ya aparece junto a los otros códigos de la botella.',94,175],
+ ['sale77','Vuelve a Ventas. Teclea 77 y Enter para agregar una pieza.',137,307]]],
+ buscador:['Buscador inteligente',[
+ ['buscar1','Escribe Coca. Revisa precio y existencia antes de vender.',406,313],
+ ['uno1','Con 1 y Enter agregas una botella de 2.5 litros.',1132,309],
+ ['todos1','Usa también los tres códigos de barras. Se juntan 4 piezas.',1119,308],
+ ['ticket1','Cobra con F12 y F1. El ticket suma $160 por las 4 botellas.',732,414],
+ ['stock1','Busca Coca otra vez. Quedan 20 de las 24 piezas.',427,315],
+ ['salidacola','En Gestión, abre Kardex (F8) y busca 1 para ver la salida.',170,481]]],
  inicio:['Promociones',[
  ['inicial','En Ventas escribe 7504 y pulsa Enter.',158,228],
  ['uno','La lechuga cuesta $18. Vuelve a capturar 7504.',1098,304],
@@ -42,6 +56,7 @@ const clips={
  try{
  const page=await browser.newPage({viewport:{width:1280,height:720}});
  for (const [name,[title,steps]] of Object.entries(clips)){
+  if(process.argv.length>3 && !process.argv.slice(3).includes(name))continue;
   const frames=[];
   for(const [i,[shot,caption,x,y]] of steps.entries()){
    const data=fs.readFileSync(path.join(captures,shot+'.png')).toString('base64');

@@ -20,7 +20,7 @@ async function exercise(page,width) {
   const fits=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow at '+width);
   await fits();
   assert.equal(await sim.locator('iframe').count(),0,'Load the app only on request');
-  assert.equal(await sim.locator('option').count(),8);
+  assert.equal(await sim.locator('option').count(),10);
   await sim.locator('select').selectOption({index:1});
   assert.match(await sim.locator('.practice-tip').innerText(),/Kardex/);
   await sim.locator('select').selectOption({index:0});
@@ -49,21 +49,54 @@ async function exercise(page,width) {
     }
     await page.keyboard.press('F12');await wait();
     await page.keyboard.press('F1');
-    await page.locator('#practice-total',{hasText:'8 productos · 1 venta'}).waitFor();
+    await page.locator('#practice-total',{hasText:'9 productos · 1 venta'}).waitFor();
     await page.waitForTimeout(1100);
     await page.keyboard.press('Escape');await wait();
     await page.keyboard.press('F2');await page.waitForTimeout(1300);
-    assert.equal(await page.locator('#practice-total').innerText(),'8 productos · 1 venta');
+    assert.equal(await page.locator('#practice-total').innerText(),'9 productos · 1 venta');
     page.once('dialog',d=>d.accept());
     await page.click('#reset-pos');
     await ready();
-    assert.equal(await page.locator('#practice-total').innerText(),'8 productos · 0 ventas');
+    assert.equal(await page.locator('#practice-total').innerText(),'9 productos · 0 ventas');
+  }
+  await page.locator('a[href="#practica-codigos"]').first().click();
+  await page.locator('.practice-codes').waitFor();
+  assert.equal(await sim.locator('select option:checked').innerText(),'Asociación de códigos');
+  const codes=await sim.locator('button[data-code]').allTextContents();
+  assert.deepEqual(codes,['2000000000015','2000000000022','2000000000039']);
+  assert.equal(await page.locator('#cola-stock').innerText(),'24 en existencia');
+  await fits();
+  if(width>=1200){
+    await page.waitForTimeout(650);
+    const frame=sim.locator('iframe');
+    const {x,y,width:w,height:h}=await frame.boundingBox();
+    const scale=await frame.evaluate(f=>f.getBoundingClientRect().width/f.offsetWidth);
+    await page.mouse.click(x+w/2+37*scale,y+h/2+86*scale);
+    await page.waitForTimeout(650);
+    for(const code of ['1',...codes]){
+      await page.keyboard.type(code,{delay:22});
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(470);
+    }
+    assert.equal(await page.locator('#cola-stock').innerText(),'24 en existencia');
+    await page.keyboard.press('F12');await page.waitForTimeout(640);
+    await page.keyboard.press('F1');
+    await page.locator('#cola-stock',{hasText:'20 en existencia'}).waitFor();
+    assert.equal(await page.locator('#practice-total').innerText(),'9 productos · 1 venta');
+    await page.waitForTimeout(1050);
+    await page.keyboard.press('Escape');await page.waitForTimeout(400);
+    await page.keyboard.press('F2');await page.waitForTimeout(1200);
+    assert.equal(await page.locator('#cola-stock').innerText(),'20 en existencia');
+    assert.equal(await page.locator('#practice-total').innerText(),'9 productos · 1 venta');
   }
   await page.click('#expand-pos');await fits();
   await page.click('#expand-pos');await fits();
   await page.goto(base+'manuales/pos.html');
   const links=page.locator('.manual-sidebar nav a');
   assert.equal(await links.count(),45);
+  await page.fill('#topic-filter','códigos personalizados');
+  assert.equal(await page.locator('.manual-sidebar nav a:visible').first().getAttribute('href'),'#codigos');
+  assert.match(await page.locator('#buscar').innerText(),/stock/);
   await page.fill('#topic-filter','bascula CH340');
   assert.equal(await page.locator('.manual-sidebar nav a:visible').count(),1);
   await page.locator('.manual-sidebar nav a:visible').click();
@@ -74,7 +107,7 @@ async function exercise(page,width) {
 async function checkClips(page) {
   await page.goto(base+'tenkai-pos-landing.html#videos');
   const clips=page.locator('#videos video');
-  assert.equal(await clips.count(),4);
+  assert.equal(await clips.count(),6);
   for(const video of await clips.all()){
     const info=await video.evaluate(async video=>{
       video.muted=true;
@@ -117,7 +150,7 @@ async function checkCalculator(page) {
   for(const width of [1366,390,320])await exercise(page,width);
   console.log('Practice and guide PASS');
   await checkClips(page);
-  console.log('4 clips and seeking PASS');
+  console.log('6 clips and seeking PASS');
   await checkCalculator(page);
   // Check the same export under a GitHub Pages project prefix as well.
   if(base==='http://127.0.0.1:4173/'){

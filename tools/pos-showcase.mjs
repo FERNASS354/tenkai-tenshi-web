@@ -38,6 +38,8 @@ const preview=`<a class="register-shot" href="#practica" aria-label="Practicar u
 const tasks=[
  ['Cobrar','Elige Ahora no. Teclea 7504 y pulsa Enter. Repite el código y Enter. Pulsa Cobrar, escribe 50 en Efectivo recibido y pulsa Cerrar e imprimir. Verás $20 de cambio.'],
  ['Producto y Kardex','En Gestión abre Crear, pulsa Captura rápida y registra Miel con código 7510, costo $47 y precio $67. Guarda. En Inventario busca 7510 y agrega 10. Vende una en Ventas, cobra y abre Gestión → Kardex. Busca 7510 para ver las 9 restantes.'],
+ ['Asociación de códigos','Elige Ahora no. En Ventas, teclea 1 y pulsa Enter. Repite con los tres códigos de ejemplo. Cobra las cuatro botellas y busca Coca para comprobar el saldo.','codigos'],
+ ['Buscador inteligente','Elige Ahora no. Escribe Coca en Ventas y espera las sugerencias. Revisa el precio, el código interno y las existencias. También puedes buscar por un código asociado. Pulsa una coincidencia para agregarla.','buscar'],
  ['Familias','En Gestión → Familia abre Frutas y verduras. Revisa la lechuga, la manzana y la papa. Pulsa Asignar para incorporar otro artículo o vuelve y pulsa Nueva familia.'],
  ['Promociones','En Ventas captura 7504 dos veces para aplicar 2 por $30 automáticamente. Captura 7507 dos veces y pulsa Promociones en la línea del arroz para aplicar 2 por $55 a petición. Con 7501 y 7502 prueba el combo de café y leche.'],
  ['Báscula y bolsitas','Captura 7505 para vender una bolsita de tortillas de $10. En Dispositivos abre Báscula digital, elige Probar lectura y Usar báscula. Vuelve a Ventas y escribe 7506 para pesar bistec. La lectura de prueba es de 388 g.'],
@@ -47,6 +49,11 @@ const tasks=[
 ];
 const tours=[
  ['caja','Vender','Un ticket para piezas, peso y bolsitas','Prueba los códigos 7503 para papa, 7505 para tortillas y 7506 para bistec. El ticket muestra la presentación y el precio de cada renglón.'],
+ ['buscador','Buscador inteligente','Consulta la existencia desde Ventas','Escribe Coca y revisa la sugerencia antes de vender. Verás el nombre, el precio y los códigos. Con Inventario activo también aparece la existencia.'],
+ ['asociados','Códigos asociados','Distintos empaques, una sola ficha','La botella de 2.5 L tiene tres códigos de barras y el atajo 1. Los cuatro apuntan al mismo precio y a la misma existencia.'],
+ ['atajo','Código corto','Elige un número fácil de recordar','En Modificar productos, escribe un código libre, por ejemplo 77. Si ya tienes un código principal, elige UPC anterior y pulsa + para conservarlo.'],
+ ['mismo-ticket','Un solo renglón','Cuatro botellas, un solo precio','Ingresamos el 1 y tres códigos de barras. Las cuatro piezas aparecen juntas a $40 cada una. El ticket suma $160.'],
+ ['existencia','Saldo al cobrar','De 24 botellas a 20','El buscador ya refleja la venta de cuatro piezas. La mercancía se descuenta del mismo inventario, incluso al mezclar empaques.'],
  ['promoauto','Ofertas','Dos lechugas por $30','La promoción automática se aplica al llegar a dos piezas. El cajero ve el descuento y sigue escaneando sin hacer cuentas.'],
  ['manual','F11','El cajero decide cuándo aplicar la oferta','Dos bolsas de arroz cuestan $64. Con la línea seleccionada, Promociones aplica la oferta manual de $55.'],
  ['peso','Báscula','Ve el importe mientras pesas','A $200 por kilo, 388 g de bistec cuestan $77.60. Con una báscula compatible puedes leer el peso en vivo o escribirlo a mano.'],
@@ -77,7 +84,9 @@ const lessons=[
  ['inicio','Promociones y bolsitas','Captura dos lechugas para aplicar la promoción y añade las tortillas con precio de bolsita.','productos'],
  ['producto','Crear un artículo','En Gestión, elige Crear, escribe el código, el nombre y los precios. Guarda y comprueba el registro.','productos'],
  ['entrada','Recibir mercancía','Elige Inventario, busca el código y suma la entrega. Comprueba las existencias antes de vender.','inventario'],
- ['venta','Vender y cobrar','Selecciona el producto, abre el cobro y captura el efectivo. Revisa el cambio y el ticket guardado.','cobrar']
+ ['venta','Vender y cobrar','Selecciona el producto, abre el cobro y captura el efectivo. Revisa el cambio y el ticket guardado.','cobrar'],
+ ['codigos','Asociar un código corto','Abre la ficha de la Coca-Cola de 2.5 L y añade el 77 sin sustituir el código principal. Comprueba el atajo en Ventas.','codigos'],
+ ['buscador','Buscar y comprobar existencias','Encuentra la botella por nombre. Combina el atajo 1 con los tres códigos de barras, cobra y comprueba la salida en el Kardex.','buscar']
 ];
 const videos=`<section id="videos" class="shop-section section-shell">
   <div class="shop-intro"><div><p class="eyebrow">Videoguías</p><h2>Una tarea a la vez</h2></div><p>Recorridos sin audio de la caja de práctica. Cada una incluye instrucciones en pantalla y la guía para hacerlo en Windows.</p></div>
@@ -86,14 +95,37 @@ const videos=`<section id="videos" class="shop-section section-shell">
     <h3><span>0${i+1}</span> ${title}</h3><p>${text}</p><a href="${guide}#${chapter}">Ver instrucciones ${arrow}</a></article>`).join('')}</div>
 </section>`;
 
+const codes=['2000000000015','2000000000022','2000000000039'];
+const codeStory=`<section id="codigos" class="shop-section section-shell code-story">
+ <div class="code-copy">
+   <p class="eyebrow">Asociación de códigos</p>
+   <h2>Cambia el empaque. Conserva el producto.</h2>
+   <p>Si el proveedor cambia el código de barras por una promoción, agrega el nuevo a la misma ficha. Puedes vender las botellas anteriores y las nuevas con un precio y una sola existencia.</p>
+   <p><strong>¿Vendes mucho la Coca-Cola de 2.5 L?</strong> Asígnale el código personalizado <kbd>1</kbd>. Con <kbd>1</kbd> y <kbd>Enter</kbd> ya está en el ticket.</p>
+   <div class="code-actions"><a class="button primary" href="#practica-codigos">Probar los cuatro códigos ${arrow}</a><a href="${guide}#codigos">Cómo asociarlos ${arrow}</a></div>
+ </div>
+ <div class="search-example">
+   <div><span>Buscador inteligente</span><a href="${guide}#buscar">Ver guía ${arrow}</a></div>
+   <a class="search-screen" href="assets/pos-live/buscador.png" target="_blank" rel="noopener" aria-label="Abrir la captura completa del buscador"><img loading="lazy" src="assets/pos-live/buscador.png" alt="Búsqueda de Coca en Ventas con precio de $40 y 24 piezas disponibles" width="1280" height="768"></a>
+   <p>Escribe parte del nombre, escanea el código de barras o usa tu código corto. Consulta el precio y, con Inventario activo, las existencias sin salir de Ventas.</p>
+   <dl><div><dt>Existencia inicial</dt><dd>24</dd></div><div><dt>Venta de ejemplo</dt><dd>4</dd></div><div><dt>Quedan</dt><dd>20</dd></div></dl>
+ </div>
+</section>`;
+
 const demo=`<section class="shop-section section-shell js-practice" id="practica">
   <div class="shop-intro"><div><p class="eyebrow">Demo interactiva · 1.2.0+186</p><h2>Prueba Tenkai POS</h2></div>
-    <p>Usa la interfaz y las operaciones del programa en una tienda ficticia. Tus cambios duran hasta recargar. Solo usa datos de ejemplo.</p></div>
+    <p>Practica con datos ficticios. Prueba <a href="#practica-codigos">1 + Enter para vender una Coca</a> o <a href="#practica-buscar">busca por nombre</a>. Al recargar, la tienda vuelve al inicio.</p></div>
   <div id="practice" aria-label="Práctica de Tenkai POS" role="region">
-   <div class="practice-head"><label>Quiero practicar <select aria-label="Tarea de práctica">${tasks.map(([name,detail])=>`<option data-tip="${detail}">${name}</option>`).join('')}</select></label>
-    <span id="practice-total" aria-live="polite">8 productos · 0 ventas</span>
+   <span id="practica-buscar"></span><div class="practice-head" id="practica-codigos"><label>Quiero practicar <select aria-label="Tarea de práctica">${tasks.map(([name,detail,id])=>`<option data-task="${id||''}" data-tip="${detail}">${name}</option>`).join('')}</select></label>
+    <span id="practice-total" aria-live="polite">9 productos · 0 ventas</span>
     <button type="button" id="reset-pos" disabled>Reiniciar</button><button type="button" id="expand-pos">Ampliar</button></div>
    <p class="practice-tip" aria-live="polite">${tasks[0][1]}</p>
+   <div class="practice-codes" hidden>
+     <strong>Coca-Cola 2.5 L</strong><span>Código corto <kbd>1</kbd></span>
+     <div class="copy-row" aria-label="Códigos de barras de ejemplo">${codes.map(code=>`<button type="button" data-code="${code}" title="Copiar código" aria-label="Copiar ${code}">${code}<svg aria-hidden="true" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M13 4V2H2v11h2"/></svg></button>`).join('')}</div>
+     <output id="cola-stock" aria-live="polite">24 en existencia</output>
+     <span class="copy-status" role="status">Pulsa un código para copiarlo.</span>
+   </div>
    <div class="practice-screen">
     <div class="practice-cover"><img src="assets/pos-live/verde.png" loading="lazy" alt="" width="1280" height="768">
       <div><b>Tu turno ya está abierto</b><p>María · Fondo de $300 · PIN de prueba 1234</p><button id="start-pos" type="button">Iniciar práctica ${arrow}</button><small>La primera carga puede tardar unos segundos.</small></div>
@@ -126,6 +158,7 @@ export function posShowcase({release,download,pricing,editions,features,screens,
   </div></div>
   ${demo}
   ${pricing}
+  ${codeStory}
   <section class="shop-section section-shell" id="preparacion">
     <div class="shop-intro"><div><p class="eyebrow">Ayuda rápida</p><h2>Configura tu tienda</h2></div><a class="button secondary" href="${guide}">Abrir el manual completo ${arrow}</a></div>
     ${links(false)}
@@ -146,6 +179,7 @@ export function posShowcase({release,download,pricing,editions,features,screens,
   ${equipment}
   <section class="section section-shell faq-section" id="preguntas"><h2>Preguntas frecuentes</h2><div class="faq-list">
   ${[
+    ['¿Puedo usar más de un código de barras para un producto?', 'Sí. Si sigue siendo el mismo artículo y la misma cantidad, asocia el UPC o EAN nuevo y conserva los anteriores. También puedes asignar un código corto que esté libre. <a href="#codigos">Ver el ejemplo de la Coca-Cola de 2.5 L</a>.'],
     ['¿Cómo pruebo POS en mi computadora?', 'Descarga el instalador de Windows de 64 bits. En una instalación nueva elegible, la evaluación dura 45 días y excluye MultiCaja y Resguard. Los datos que captures en el programa sí son reales. Para ensayar sin afectar tu caja usa la demo de esta página.'],
     ['¿Puedo traer mi catálogo de Eleventa?', 'Revisa el archivo de importación antes de confirmar. Comprueba códigos, precios y existencias con una muestra y conserva tu respaldo. <a href="manuales/pos.html#importar">Guía para importar</a>.'],
     ['¿Necesito internet para cobrar?', 'Las ventas locales, el inventario y los cortes funcionan en la computadora. Para vincular equipos necesitas una red local. Boss y Sync requieren internet y siguen en piloto.'],

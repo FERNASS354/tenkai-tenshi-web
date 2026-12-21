@@ -5,7 +5,7 @@ export const posGuide = [
   ['Ventas y tickets','Escanea o busca el producto. Prepara la compra y conserva varios tickets cuando atiendes a más de una persona.','Deja un ticket abierto mientras el cliente busca otro artículo.','venta'],
   ['Formas de pago','Registra efectivo, tarjeta o una combinación. Revisa lo recibido y el cambio antes de confirmar.','Una compra puede pagarse con una parte en efectivo y otra en tarjeta.','cobrar'],
   ['Peso, metros y presentaciones','Vende por pieza, peso, importe o las presentaciones que hayas configurado. La venta por metro requiere su módulo.','Captura 250 g de un producto o 2.5 metros de cable en la unidad correspondiente.','granel'],
-  ['Captura rápida','Busca por nombre o código y captura cantidad y código juntos cuando necesitas varias piezas.','Agrega cinco piezas con una sola captura, en lugar de escanear cinco veces.','buscar'],
+  ['Buscador inteligente','Escribe parte del nombre o un código para consultar el precio y las existencias con Inventario activo.','Busca Coca y revisa cuántas botellas de 2.5 L quedan. Para tres piezas, usa cantidad, asterisco y código.','buscar'],
   ['Dólares','Usa el tipo de cambio de la tienda y revisa la conversión. El cambio de la venta se entrega en pesos.','El cliente paga en dólares y el cajero comprueba los pesos equivalentes.','dolares'],
   ['Devolución de una venta','Abre el ticket original y elige lo que el cliente devuelve. Conserva cantidades, motivo y el movimiento resultante.','El cliente devuelve una pieza de un ticket con tres artículos.','devolver'],
   ['Recargas telefónicas','Registra las recargas que vendes y la comisión configurada para revisar esa parte de la caja.','Distingue el importe de la recarga de la comisión del negocio.','recargas'],
@@ -24,7 +24,8 @@ export const posGuide = [
  ]],
  ['catalogo','Organizar productos','Un catálogo fácil de encontrar y mantener.',[
   ['Altas y datos avanzados','Captura nombre, código, precio y unidad. Con las opciones avanzadas puedes añadir marca, mínimos y otros datos.','Da de alta una bolsa de arroz con su precio y código.','productos'],
-  ['Categorías, familias y códigos','Agrupa los artículos y asocia los códigos que identifican el mismo producto. Evita crear existencias distintas para el mismo artículo.','El código anterior y el del proveedor pueden encontrar el mismo producto.','codigos'],
+  ['Asociación de códigos','Varios códigos de barras y un código corto personalizado pueden identificar el mismo producto. Al cobrar, las unidades salen de una sola existencia.','Asigna el 1 a la Coca-Cola de 2.5 L. En Ventas teclea 1 y pulsa Enter para agregarla. Los empaques anteriores siguen funcionando.','codigos'],
+  ['Categorías y familias','Organiza las presentaciones por familia y elige cómo llevar sus existencias.','Agrupa los sabores de una marca y consulta sus presentaciones.','familias'],
   ['Presentaciones','Indica el contenido del producto y configura las presentaciones de venta que corresponden.','Distingue una botella de 600 ml de una presentación de 1 litro.','presentaciones'],
   ['Importación de catálogos','Revisa archivos compatibles y agrega artículos nuevos. La importación de proveedor y el inicio desde Eleventa tienen recorridos propios.','Comprueba códigos, costos, precios y existencias antes de confirmar.','importar'],
  ]],
