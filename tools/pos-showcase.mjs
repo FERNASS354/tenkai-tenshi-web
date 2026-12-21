@@ -48,9 +48,10 @@ const tasks=[
  ['Apariencia y equipos','En la rueda de ajustes abre Mi apariencia o Impresora. Cambia el acento o prueba un ticket de 58 u 80 mm. En Dispositivos autoriza Inventory de ejemplo o cambia el tema del Checker.'],
  ['Venta a crédito','En Ventas teclea 1 y pulsa Enter para agregar una Coca de $40. En Cobrar elige Crédito y selecciona a José Vargas. Confirma la venta. En Clientes → Cobranza verás su saldo inicial de $1,000 más los $40 de la compra.','credito'],
  ['Abono a deuda','En la tienda recién iniciada, pulsa Abono a deuda en Ventas, elige a José Vargas y escribe 700. Revisa y confirma. El ticket debe mostrar $1,000 de saldo anterior y $300 restantes. Puedes volver a imprimirlo desde el historial.','abono'],
- ['Clientes y membresías','En Clientes abre la ficha de Ana López para revisar su descuento y su límite. Compara su ficha con la de Mar Torres. Para dar crédito a un cliente, activa Permitir ventas a crédito y define el límite.'],
+ ['Clientes y membresías','En Clientes → Membresías crea un plan Mensual de $150 por 30 días. Pulsa Vender o renovar y elige a Ana López. Compara la fecha de vencimiento con la nueva vigencia. Cobra en efectivo y revisa el ticket. Para probar un alta, elige a Mar Torres.','membresias'],
+ ['Pedidos y cotizaciones','Abre Pedidos → Nueva cotización. Escribe un nombre y pulsa Continuar. Agrega una pieza del café 7501 y compara Menudeo ($78), Mayoreo ($70), Precio 1 ($74) y Precio 2 ($72). Elige la tarifa acordada y guarda la cotización.','pedidos'],
  ['Pago mixto','En Ventas escribe 7501 y pulsa Enter. Son $78 por el café. En Cobrar elige Mixto. Escribe 40 en tarjeta, Enter, 20 en efectivo, Enter y 1 en dólares. Revisa el total con el dólar de práctica a $18.'],
- ['Ficha completa y lector','En Ajustes → Datos del negocio → Módulos activos enciende Ficha completa y guarda. Vuelve a Gestión → Crear para ver más campos. En el mismo grupo de ajustes puedes probar el lector con 02000000000015 y 2000000000015.'],
+ ['Ficha completa y lector','En Ajustes → Datos del negocio → Módulos activos enciende Ficha completa y guarda. Vuelve a Gestión → Crear para ver la presentación del producto y las opciones de venta por metro o kilo. En el mismo grupo de ajustes puedes probar el lector con 02000000000015 y 2000000000015.'],
  ['Valor del inventario','Abre Gestión → Kardex → Valor del inventario. Revisa la inversión a costo y el valor a precio de venta. Busca Coca para ver una sola existencia aunque tenga varios códigos.']
 ];
 const tours=[
@@ -120,9 +121,9 @@ const codeStory=`<section id="codigos" class="shop-section section-shell code-st
 
 const demo=`<section class="shop-section section-shell js-practice" id="practica">
   <div class="shop-intro"><div><p class="eyebrow">Demo interactiva · Avance de la próxima versión</p><h2>Prueba Tenkai POS</h2></div>
-    <p>Practica <a href="#practica-credito">ventas a crédito</a> y <a href="#practica-abono">abonos</a> con clientes ficticios. Prueba <a href="#practica-codigos">1 + Enter para vender una Coca</a> o <a href="#practica-buscar">busca por nombre</a>. Reiniciar borra la práctica. La descarga actual puede tener menos opciones.</p></div>
+    <p>Practica <a href="#practica-credito">ventas a crédito</a> y <a href="#practica-abono">abonos</a> con clientes ficticios. También puedes <a href="#practica-membresias">renovar una membresía</a> y <a href="#practica-pedidos">comparar precios en una cotización</a>. Prueba <a href="#practica-codigos">1 + Enter para vender una Coca</a> o <a href="#practica-buscar">busca por nombre</a>. Reiniciar borra la práctica. La descarga actual puede tener menos opciones.</p></div>
   <div id="practice" aria-label="Práctica de Tenkai POS" role="region">
-   <span id="practica-buscar"></span><span id="practica-credito"></span><span id="practica-abono"></span><div class="practice-head" id="practica-codigos"><label>Quiero practicar <select aria-label="Tarea de práctica">${tasks.map(([name,detail,id])=>`<option data-task="${id||''}" data-tip="${detail}">${name}</option>`).join('')}</select></label>
+   <span id="practica-membresias"></span><span id="practica-pedidos"></span><span id="practica-buscar"></span><span id="practica-credito"></span><span id="practica-abono"></span><div class="practice-head" id="practica-codigos"><label>Quiero practicar <select aria-label="Tarea de práctica">${tasks.map(([name,detail,id])=>`<option data-task="${id||''}" data-tip="${detail}">${name}</option>`).join('')}</select></label>
     <span id="practice-total" aria-live="polite">9 productos · 0 ventas</span>
     <button type="button" id="reset-pos" disabled>Reiniciar</button><button type="button" id="expand-pos">Ampliar</button></div>
    <p class="practice-tip" aria-live="polite">${tasks[0][1]}</p>

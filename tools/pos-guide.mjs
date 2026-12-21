@@ -31,7 +31,7 @@ export const posGuide = [
  ]],
  ['precios','Cuidar precios y costos','Vender con reglas claras y entender lo que te cuesta la mercancía.',[
   ['Actualización de precios','Revisa costos y precios sugeridos. Los cambios por categoría o familia necesitan el alcance correspondiente.','Actualiza una familia cuando cambió su costo, sin ajustar toda la tienda.','promociones'],
-  ['Mayoreo y precios especiales','Configura las condiciones para cobrar un precio distinto por cantidad o por cliente.','Un cliente frecuente tiene un precio acordado para cierto producto.','especiales'],
+  ['Tarifas para pedidos y cotizaciones','Elige menudeo, mayoreo o una de las dos tarifas adicionales en el pedido.','Cotiza el café 7501 a $74 con Precio 1.','especiales'],
   ['Ofertas, combos y paquetes','Configura promociones. Los combos combinan productos distintos y requieren su módulo.','Dos productos que forman un paquete se cobran con el precio configurado.','promociones'],
   ['Inventario ponderado · costo promedio','Al recibir a otro costo, calcula un promedio con la mercancía anterior y la nueva. El precio de venta se revisa por separado.','10 piezas a $20 y otras 10 a $30 dejan un costo promedio de $25 por pieza.','ponderado'],
  ]],
@@ -45,7 +45,7 @@ export const posGuide = [
   ['Clientes, crédito y abonos','Relaciona compras con un cliente. Cuando está habilitado, registra crédito, límites y abonos.','Practica en la demo cómo fijar un límite, cobrar a crédito y dar un comprobante por un abono al saldo total.','clientes'],
   ['Pedidos y cotizaciones','Prepara una propuesta y conserva sus artículos para convertirla en venta cuando se confirme.','Cotiza una compra completa antes de que el cliente decida.','cotizaciones'],
   ['Apartados','Registra el anticipo, los abonos y el saldo. Conserva el seguimiento de la mercancía reservada.','Un cliente aparta un artículo y termina de pagarlo después.','apartados'],
-  ['Membresías','Configura planes y revisa su vigencia en la instalación que tenga este módulo.','Consulta cuándo termina o se renueva el plan de un cliente.','membresias'],
+  ['Membresías','Crea un plan, define su vigencia y cóbralo desde Clientes → Membresías.','Consulta cuándo termina o se renueva el plan de un cliente.','membresias'],
  ]],
  ['giros','Trabajar según tu negocio','Herramientas para mercancía y tareas particulares.',[
   ['Lotes y caducidades','Registra lotes, fechas y existencias de los productos que requieren ese control.','Revisa qué lote de un medicamento tiene la caducidad más cercana.','medicamentos'],

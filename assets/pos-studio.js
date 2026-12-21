@@ -54,7 +54,7 @@
   fromLink();
   selector.addEventListener('change',()=>{
     showTask();
-    if(['#practica-codigos','#practica-buscar','#practica-credito','#practica-abono'].includes(location.hash)){
+    if(location.hash.startsWith('#practica-')){
       const id=selector.selectedOptions[0].dataset.task;
       history.replaceState(null,'',id?'#practica-'+id:'#practica');
     }

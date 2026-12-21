@@ -20,10 +20,14 @@ async function exercise(page,width) {
   const fits=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow at '+width);
   await fits();
   assert.equal(await sim.locator('iframe').count(),0,'Load the app only on request');
-  assert.equal(await sim.locator('option').count(),16);
-  for (const [label, detail] of [['Venta a crédito','José Vargas'],['Abono a deuda','$300 restantes'],['Clientes y membresías','Ana López'],['Pago mixto','tarjeta'],['Ficha completa y lector','Módulos activos'],['Valor del inventario','Kardex']]) {
+  assert.equal(await sim.locator('option').count(),17);
+  for (const [label, detail] of [['Venta a crédito','José Vargas'],['Abono a deuda','$300 restantes'],['Clientes y membresías','Ana López'],['Pedidos y cotizaciones','Precio 2 ($72)'],['Pago mixto','tarjeta'],['Ficha completa y lector','Módulos activos'],['Valor del inventario','Kardex']]) {
     await sim.locator('select').selectOption({label});
     assert.ok((await sim.locator('.practice-tip').innerText()).includes(detail));
+  }
+  for (const [hash,label] of [['membresias','Clientes y membresías'],['pedidos','Pedidos y cotizaciones']]) {
+    await page.locator('a[href="#practica-'+hash+'"]').first().click();
+    await page.waitForFunction(text=>document.querySelector('#practice select option:checked')?.textContent===text,label);
   }
   await sim.locator('select').selectOption({index:1});
   assert.match(await sim.locator('.practice-tip').innerText(),/Kardex/);
