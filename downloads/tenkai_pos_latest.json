@@ -1,12 +1,12 @@
 {
     "app": "Tenkai POS",
-    "latest_version": "1.3.0+192",
-    "version_code": 192,
+    "latest_version": "1.3.0+193",
+    "version_code": 193,
     "release_date": "2026-12-29",
-    "download_url": "https://github.com/FERNASS354/tenkai-tenshi-web/releases/download/v1.3.0-192/TenkaiPOS-Setup-V1.3.0%2B192.exe",
-    "size_bytes": 39958370,
+    "download_url": "https://github.com/FERNASS354/tenkai-tenshi-web/releases/download/v1.3.0-193/TenkaiPOS-Setup-V1.3.0%2B193.exe",
+    "size_bytes": 39958386,
     "size_mb": 40.0,
-    "sha256": "ad17ecc2803a40771380b3e375bd3355e698e295760c29fa0c1f6e46bd89a080",
-    "changelog_es": "Versión 1.3.0+192. Instalador completo de Tenkai POS para Windows de 64 bits.",
-    "changelog_en": "Version 1.3.0+192. Full Tenkai POS installer for 64-bit Windows."
+    "sha256": "2934a0f46de8d99e2cbf0da889447ed203b3572890eaa701181c4a7505506878",
+    "changelog_es": "Versión 1.3.0+193 para Windows de 64 bits. En ventas a granel, cambia entre peso e importe con Tab y sigue escribiendo sin usar el mouse.",
+    "changelog_en": "Version 1.3.0+193 for 64-bit Windows. When selling by weight, press Tab to switch between weight and amount and keep typing without clicking."
 }
