@@ -23,7 +23,7 @@ const links=manual=>`<div class="help-links">${routes.map(([id,label])=>`<a href
 export function practiceManual(release) {
   return `<div class="manual-find" id="temario"><h2>¿Qué quieres hacer?</h2>
     ${links(true)}<p><a href="../tenkai-pos-landing.html#practica">Abrir caja de práctica</a> · <a href="#atajos">Atajos del teclado</a> · <a href="#antes">Empezar desde cero</a></p>
-    <p class="small-note">La guía incluye mejoras de la +186. Descarga pública disponible · ${release.latest_version}.</p></div>`;
+    <p class="small-note">Versión disponible para Windows · ${release.latest_version}</p></div>`;
 }
 export function releaseNotes(id, release) {
   if (!['bascula','proveedores','salud'].includes(id)) return '';
@@ -120,7 +120,7 @@ const codeStory=`<section id="codigos" class="shop-section section-shell code-st
 </section>`;
 
 const demo=`<section class="shop-section section-shell js-practice" id="practica">
-  <div class="shop-intro"><div><p class="eyebrow">Demo interactiva · Avance de la próxima versión</p><h2>Prueba Tenkai POS</h2></div>
+  <div class="shop-intro"><div><p class="eyebrow">Demo interactiva · Tienda de práctica</p><h2>Prueba Tenkai POS</h2></div>
     <p>Practica <a href="#practica-credito">ventas a crédito</a> y <a href="#practica-abono">abonos</a> con clientes ficticios. También puedes <a href="#practica-membresias">renovar una membresía</a> y <a href="#practica-pedidos">comparar precios en una cotización</a>. Prueba <a href="#practica-codigos">1 + Enter para vender una Coca</a> o <a href="#practica-buscar">busca por nombre</a>. Reiniciar borra la práctica. La descarga actual puede tener menos opciones.</p></div>
   <div id="practice" aria-label="Práctica de Tenkai POS" role="region">
    <span id="practica-membresias"></span><span id="practica-pedidos"></span><span id="practica-buscar"></span><span id="practica-credito"></span><span id="practica-abono"></span><div class="practice-head" id="practica-codigos"><label>Quiero practicar <select aria-label="Tarea de práctica">${tasks.map(([name,detail,id])=>`<option data-task="${id||''}" data-tip="${detail}">${name}</option>`).join('')}</select></label>
@@ -173,7 +173,7 @@ export function posShowcase({release,download,pricing,editions,features,screens,
   <section class="shop-section section-shell" id="preparacion">
     <div class="shop-intro"><div><p class="eyebrow">Ayuda rápida</p><h2>Configura tu tienda</h2></div><a class="button secondary" href="${guide}">Abrir el manual completo ${arrow}</a></div>
     ${links(false)}
-    <aside class="updates"><div><b>Qué cambia en la +186</b><p>${since186(release)}</p></div><ul>
+    <aside class="updates"><div><b>Funciones de la caja</b><p>Incluidas en Tenkai POS ${release.latest_version}.</p></div><ul>
       <li><a href="${guide}#bascula">Báscula Rhino BAR-8RS</a> con peso e importe en vivo.</li>
       <li><a href="${guide}#productos">Captura rápida</a> y ficha completa de producto.</li>
       <li><a href="${guide}#proveedores">Agenda de proveedores</a> con preventas, entregas y crédito.</li>
